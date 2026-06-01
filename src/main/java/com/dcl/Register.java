@@ -5,6 +5,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 
+import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -51,13 +52,21 @@ public class Register extends HttpServlet {
             }
 
             if (i > 0) {
-                resp.getWriter().println("<h1>Data Added Successfully</h1>");
+//                resp.getWriter().println("<h1>Data Added Successfully</h1>");
+            	req.setAttribute("sucess","succesfully registered");
+                RequestDispatcher rd=req.getRequestDispatcher("register.jsp");
+                rd.forward(req,resp);
             } else {
-                resp.getWriter().println("<h1>Failed To Add Data</h1>");
+//                resp.getWriter().println("<h1>Failed To Add Data</h1>");
+            	req.setAttribute("failed"," failed to registered");
+                RequestDispatcher rd=req.getRequestDispatcher("register.jsp");
+                rd.forward(req,resp);
             }
 
         } else {
-            resp.getWriter().println("<h1>Password Mismatch</h1>");
+//            resp.getWriter().println("<h1>Password Mismatch</h1>");
+        	req.setAttribute("error","failed to register");
+            req.getRequestDispatcher("register.jsp").forward(req,resp);
         }
     }
 }

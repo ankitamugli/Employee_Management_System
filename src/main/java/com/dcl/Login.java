@@ -7,6 +7,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -31,10 +32,16 @@ public class Login extends HttpServlet{
             
             ResultSet rs=ps.executeQuery();
             if(rs.next()) {
-            	resp.getWriter().println("<h1>login successfully,welcome</h1>"+" "+rs.getString("name"));
+//            	resp.getWriter().println("<h1>login successfully,welcome</h1>"+" "+rs.getString("name"));
+            	req.setAttribute("sucess","succesfully registered");
+                RequestDispatcher rd=req.getRequestDispatcher("login.jsp");
+                rd.forward(req,resp);
             }
             else {
-            	resp.getWriter().println("<h1>failed to login</h1>");
+//            	resp.getWriter().println("<h1>failed to login</h1>");
+            	req.setAttribute("error","failed to login");
+                RequestDispatcher rd=req.getRequestDispatcher("login.jsp");
+                rd.forward(req,resp);
             }
             
             
