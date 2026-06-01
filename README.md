@@ -87,8 +87,12 @@ Through this project, I gained practical experience in:
 * Responsive UI Design
 * REST API Integration
 
+## Author
+
+Ankita Mugli
 
 GitHub: https://github.com/ankitamugli
 
+## License
 
 This project is developed for learning and educational purposes.
